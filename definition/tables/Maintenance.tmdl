@@ -1,0 +1,281 @@
+table Maintenance
+	isHidden
+	lineageTag: af1ac015-46d3-4d4c-a8cf-6350edef5faf
+
+	measure 'Total Backlog' = SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[DM&R], Maintenance[Park Name], ParkVisits[Park Name]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 40cbcc5d-c560-4c10-a669-bd1e096a768e
+
+		changedProperty = IsHidden
+
+	measure 'Backlog per Visitor' = DIVIDE([Total Backlog], [Visitors 2024])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 94d65b02-3d85-47a8-8b18-4d41d80e047f
+
+		changedProperty = IsHidden
+
+	measure 'Backlog per Acre' = DIVIDE([Total Backlog], [Park Area])
+		isHidden
+		lineageTag: 36f483b8-8629-4e92-8b9e-60665ef5edb2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Buildings = divide(SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[BuildingsRaw], Maintenance[Park Name], ParkVisits[Park Name])), 1000000)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: ca8bc04e-6e46-46a0-af15-f9bc3d3dcbf2
+
+		changedProperty = IsHidden
+
+	measure Campgrounds = divide(SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[CampgroundsRaw], Maintenance[Park Name], ParkVisits[Park Name])), 1000000)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 2575f108-dc7f-4fd1-8f16-22a0c38dd43a
+
+		changedProperty = IsHidden
+
+	measure Housing = divide(SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[HousingRaw], Maintenance[Park Name], ParkVisits[Park Name])), 1000000)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 19751783-0b10-49f7-a3a7-1996a0f4c234
+
+		changedProperty = IsHidden
+
+	measure Other = divide(SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[OtherRaw], Maintenance[Park Name], ParkVisits[Park Name])), 1000000)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: e808d3ad-f55f-41a0-9a5f-da41b7b74046
+
+		changedProperty = IsHidden
+
+	measure Trails = divide(SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[TrailsRaw], Maintenance[Park Name], ParkVisits[Park Name])), 1000000)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 9ae4cbde-088e-4b83-b9f8-4d5cd2103a57
+
+		changedProperty = IsHidden
+
+	measure Roads = divide(SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[RoadsRaw], Maintenance[Park Name], ParkVisits[Park Name])), 1000000)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 2e61f848-9c8a-40bf-8f24-e7d7fa79abe0
+
+		changedProperty = IsHidden
+
+	measure 'Water Infrastructure' = divide(SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(Maintenance[Water InfrastructureRaw], Maintenance[Park Name], ParkVisits[Park Name])), 1000000)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 51754dc5-3c18-4d0b-83ea-b2b0d88dae44
+
+		changedProperty = IsHidden
+
+	measure 'Most Burdened Park' = FIRSTNONBLANK(TOPN(1, VALUES(ParkVisits[Park Name]), [Backlog per Visitor], DESC), 1)
+		isHidden
+		lineageTag: c38837ce-a408-4889-8d64-d87dba30b974
+
+		changedProperty = IsHidden
+
+	measure 'Zion Backlog per Visitor' = CALCULATE([Backlog per Visitor], ParkVisits[Park Name] = "Zion")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		isHidden
+		lineageTag: aab320d5-dc8a-4b92-a062-72836bd7dd16
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Top 3 Backlog' = CALCULATE([Total Backlog], ParkVisits[Park Name] IN {"Yosemite", "Yellowstone", "Grand Canyon"})
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 835f769a-3a7e-4096-8af3-9fa9f345e543
+
+		changedProperty = IsHidden
+
+	measure 'Remaining Backlog' = [Total Backlog] - [Top 3 Backlog]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		lineageTag: 815d7712-8875-4c0d-837e-113f44025792
+
+		changedProperty = IsHidden
+
+	column 'Park Name'
+		dataType: string
+		isHidden
+		lineageTag: 844f099e-9c4a-4f38-a37b-ccc820ce5613
+		summarizeBy: none
+		sourceColumn: Park Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DM&R
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 830fc19b-3786-4837-90af-cc729d9c8cec
+		summarizeBy: none
+		sourceColumn: DM&R
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuildingsRaw
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 74bc9292-e813-4166-8735-5000c59fb76b
+		summarizeBy: none
+		sourceColumn: BuildingsRaw
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampgroundsRaw
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 68b64c0a-dc53-4fd8-b045-475a041b7879
+		summarizeBy: none
+		sourceColumn: CampgroundsRaw
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HousingRaw
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60a02a0e-3408-40c8-b934-1a2e3e037d4b
+		summarizeBy: none
+		sourceColumn: HousingRaw
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Paved Roads'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5859c41-25f1-4a45-a130-f0dbcb3a4762
+		summarizeBy: none
+		sourceColumn: Paved Roads
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrailsRaw
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c0c6166-3977-484e-a143-06dd85a64240
+		summarizeBy: none
+		sourceColumn: TrailsRaw
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unpaved Roads'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c81516c-31f9-40a1-bac6-acd564b5b913
+		summarizeBy: none
+		sourceColumn: Unpaved Roads
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Waste Water Systems'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e0b83f7d-1f92-4d46-936a-0c1a5921df33
+		summarizeBy: none
+		sourceColumn: Waste Water Systems
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Water Systems'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b57a288a-bbbb-4b2d-8aa9-4a6836b49fd2
+		summarizeBy: none
+		sourceColumn: Water Systems
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OtherRaw
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a3b53062-6df1-4525-ba38-66c285236875
+		summarizeBy: none
+		sourceColumn: OtherRaw
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoadsRaw
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c62d5dbb-b08c-4fd9-9247-34aa45179108
+		summarizeBy: none
+		sourceColumn: RoadsRaw
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Water InfrastructureRaw'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cb6e3c6-148a-4d26-9d41-4f6229bcc975
+		summarizeBy: none
+		sourceColumn: Water InfrastructureRaw
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Maintenance = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\camil\Desktop\DBA285\NPDeferredMaintenance.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Park Name", type text}, {"DM&R", Int64.Type}, {"Buildings", Int64.Type}, {"Campgrounds", Int64.Type}, {"Housing", Int64.Type}, {"Paved Roads", Int64.Type}, {"Trails", Int64.Type}, {"Unpaved Roads", Int64.Type}, {"Waste Water Systems", Int64.Type}, {"Water Systems", Int64.Type}, {"Other", Int64.Type}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Park Name", Text.Trim, type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Trimmed Text", "Roads", each (if [Paved Roads] = null then 0 else [Paved Roads]) + (if [Unpaved Roads] = null then 0 else [Unpaved Roads])),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Water Infrastructure", each (if [Waste Water Systems] = null then 0 else [Waste Water Systems]) + (if [Water Systems] = null then 0 else [Water Systems])),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom1",{{"Roads", Int64.Type}, {"Water Infrastructure", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Buildings", "BuildingsRaw"}, {"Campgrounds", "CampgroundsRaw"}, {"Housing", "HousingRaw"}, {"Paved Roads", "Paved Roads"}, {"Trails", "TrailsRaw"}, {"Roads", "RoadsRaw"}, {"Water Infrastructure", "Water InfrastructureRaw"}, {"Other", "OtherRaw"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

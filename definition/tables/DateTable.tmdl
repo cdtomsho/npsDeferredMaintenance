@@ -1,0 +1,30 @@
+table DateTable
+	lineageTag: 3da6e67a-0deb-4df2-9995-d1427933314f
+
+	column Date
+		formatString: General Date
+		lineageTag: c7e43103-240e-47fd-b02b-c25b5eb5a6de
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 7982547e-0f44-4526-a603-1df8cf2cb93c
+			defaultHierarchy: LocalDateTable_68551512-ecb1-40c9-afda-21b8166524da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(DateTable[Date])
+		formatString: 0
+		lineageTag: f0c26391-3479-4c71-b91b-94bb2a0479f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source = CALENDAR(DATE(2015,1,1), DATE(2024,12,31))
+
+	annotation PBI_Id = 6191a9ecb1f2400baee0c3c3aa693f61
+

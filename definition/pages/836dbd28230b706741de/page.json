@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "836dbd28230b706741de",
+  "displayName": "Park Maintenance Burdens",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "bb537c7d0ea6c73b2e35",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "43e1fc254f63d0840977",
+      "target": "1e202568970c0ee8fb1c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1e202568970c0ee8fb1c",
+      "target": "827e1c346ae582a53aa3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1e202568970c0ee8fb1c",
+      "target": "3f6c81e46e5eacf517f0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "43e1fc254f63d0840977",
+      "target": "3f6c81e46e5eacf517f0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "43e1fc254f63d0840977",
+      "target": "827e1c346ae582a53aa3",
+      "type": "NoFilter"
+    }
+  ]
+}

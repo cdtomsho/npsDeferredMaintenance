@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["ParkVisits","ParkSize","Maintenance"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table ParkVisits
+ref table DateTable
+ref table DateTableTemplate_f62a3003-cd1a-4550-8472-3d078db5d17d
+ref table LocalDateTable_68551512-ecb1-40c9-afda-21b8166524da
+ref table YearTable
+ref table ParkSize
+ref table Maintenance
+
+ref cultureInfo en-US
+

@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 323,
+            "y": 87
+          },
+          "nodeIndex": "ParkVisits",
+          "nodeLineageTag": "b4f9d481-845f-4c9e-b074-533fdc269e84",
+          "size": {
+            "height": 419,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 986,
+            "y": 200
+          },
+          "nodeIndex": "DateTable",
+          "nodeLineageTag": "3da6e67a-0deb-4df2-9995-d1427933314f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 647,
+            "y": 197
+          },
+          "nodeIndex": "YearTable",
+          "nodeLineageTag": "b8f83f46-1b9d-40c3-9839-521d8a4944ad",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 3,
+            "y": 0
+          },
+          "nodeIndex": "ParkSize",
+          "nodeLineageTag": "c6227624-df23-4b51-9e82-6234f141d8ce",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 393
+          },
+          "nodeIndex": "Maintenance",
+          "nodeLineageTag": "af1ac015-46d3-4d4c-a8cf-6350edef5faf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

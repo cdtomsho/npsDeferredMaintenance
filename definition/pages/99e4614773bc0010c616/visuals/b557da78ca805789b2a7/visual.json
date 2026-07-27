@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "b557da78ca805789b2a7",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 720.79432624113474,
+    "width": 661.78723404255322,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "\tIt is no secret that government organizations are under-funded. However, some are disproportionately under-funded than others. The National Park Service is one of those organizations that receive far less funding than is necessary to operate, and it is evident in the deferred maintenance that each National Park reports. There are billion of dollars of maintenance that is put off for later due to a lack of resources. National Parks are one of the most accessible and well-loved recreations by Americans and international travelers, which makes it worth investigating the potential influences behind the sheer magnitude of deferred maintenance across the National Parks to see where the budget should be allocated.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\tThe data collected came from 3 sources. Visitation data was collected via irma.nps.gov/Stats for the most accuracy, utilizing the query builder for visits between 2015 and 2024. Although there is data available through 2025, it was excluded due to its preliminary nature. This data was cleaned in Power BI to include only the Park name, Region, State, and Total Recreational Visitors, then filtered to include only the top 15 most-visited National Parks. Nps.gov also published a database of deferred maintenance in 2024 at ",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  },
+                  {
+                    "value": "https://www.nps.gov/common/uploads/sortable_dataset/infrastructure/D0740EDE-A5ED-7B62-F191A6D4B49F326E/nri-DMParkFactSheettoConverttoaCSVFY2420250317.csv?t=1743512654896",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    },
+                    "url": "https://www.nps.gov/common/uploads/sortable_dataset/infrastructure/D0740EDE-A5ED-7B62-F191A6D4B49F326E/nri-DMParkFactSheettoConverttoaCSVFY2420250317.csv?t=1743512654896"
+                  },
+                  {
+                    "value": ", which opens a spreadsheet containing Park names and a deferred maintenance report reference. This dataset was limited by its lack of readability by itself. The data was extracted manually by copying the information from each of the top 15 most-visited National Parks (determined using the visitation data set) into a separate spreadsheet, and imported into Power BI. This included the Park, total value of deferred maintenance (DM&R), and the value of each asset category’s deferred maintenance (e.g., Trails, Roads, Buildings, etc.). Of note, the file on Rocky Mountain National Park was lost, and only the total deferred maintenance value was recoverable; values for all asset categories for this Park are null in the dataset. The data also is only relevant for the year 2024, and cannot be compared linearly like the visitation data. Finally, a Wikipedia article was utilized to import the size in acres of each of the National Parks. All three sources were analyzed to paint a picture of how these factors influence each other, and potential reasons to investigate further.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\tParkVisits is the central table for the data model, linking both the ParkSize and Maintenance tables by Park Name. The Year in this table was linked to a DateTable to provide filtering by year. YearTable was a bridge between the Year columns in DateTable and ParkVisits, since data in the ParkVisits dataset was presented annually. Many different measures were created and utilized in the model, as well. For example, Backlog per Visitor was created to analyze how the top-most-visited Parks’ backlog compared to others in the dataset; Backlog per Acre was created to consider whether high values of backlog were evident in the largest or smallest Parks by acreage, or anywhere between; Zion-specific measures were created to highlight a significant outlier in the report. Further still, worth noting, that measures for each maintenance asset were created due to a relationship filtering issue; LOOKUPVALUE was used to remedy the problem. ",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

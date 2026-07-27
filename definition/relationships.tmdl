@@ -1,0 +1,21 @@
+relationship 7982547e-0f44-4526-a603-1df8cf2cb93c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Date
+	toColumn: LocalDateTable_68551512-ecb1-40c9-afda-21b8166524da.Date
+
+relationship 873fc99d-b7bd-8675-120f-291581e764cd
+	fromColumn: ParkVisits.Year
+	toColumn: YearTable.Year
+
+relationship 9e1eca03-f093-cb8f-445c-2b506d583ad0
+	fromColumn: DateTable.Year
+	toColumn: YearTable.Year
+
+relationship d4bc8749-a603-9b38-1995-395b8cd65a13
+	fromColumn: ParkVisits.'Park Name'
+	toColumn: ParkSize.'Park Name'
+
+relationship 58bfc910-ad1e-7361-49ce-e131142e21c6
+	fromColumn: ParkVisits.'Park Name'
+	toColumn: Maintenance.'Park Name'
+

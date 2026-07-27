@@ -1,0 +1,51 @@
+table ParkSize
+	lineageTag: c6227624-df23-4b51-9e82-6234f141d8ce
+
+	measure 'Park Area' = SUMX(VALUES(ParkVisits[Park Name]), LOOKUPVALUE(ParkSize[Area], ParkSize[Park Name], ParkVisits[Park Name]))
+		lineageTag: d6b96025-6062-42eb-80d0-921b83e78107
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Park Name'
+		dataType: string
+		lineageTag: 97fd17e5-1cde-4b42-aaa2-a5f16e5bc117
+		summarizeBy: none
+		sourceColumn: Park Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: double
+		lineageTag: af375c2b-7ac5-46a5-bd26-1b5b0a569c21
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ParkSize = m
+		mode: import
+		source =
+				let
+				    Source = Web.BrowserContents("https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States"),
+				    #"Extracted Table From Html" = Html.Table(Source, {{"Column1", "TABLE.wikitable.sortable.plainrowheaders > * > TR > :nth-child(1)"}, {"Column2", "TABLE.wikitable.sortable.plainrowheaders > * > TR > :nth-child(2)"}, {"Column3", "TABLE.wikitable.sortable.plainrowheaders > * > TR > :nth-child(3)"}, {"Column4", "TABLE.wikitable.sortable.plainrowheaders > * > TR > :nth-child(4)"}, {"Column5", "TABLE.wikitable.sortable.plainrowheaders > * > TR > :nth-child(5)"}, {"Column6", "TABLE.wikitable.sortable.plainrowheaders > * > TR > :nth-child(6)"}, {"Column7", "TABLE.wikitable.sortable.plainrowheaders > * > TR > :nth-child(7)"}}, [RowSelector="TABLE.wikitable.sortable.plainrowheaders > * > TR"]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Extracted Table From Html", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Name", type text}, {"Image", type text}, {"Location", type text}, {"Date established as park[12]", type text}, {"Area (2023)[8]", type text}, {"Recreation visitors (2025)[10]", Int64.Type}, {"Description", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Image", "Location", "Date established as park[12]", "Recreation visitors (2025)[10]", "Description"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Area (2023)[8]", "Area"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns"," †","",Replacer.ReplaceText,{"Name"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value"," *","",Replacer.ReplaceText,{"Name"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1"," ‡","",Replacer.ReplaceText,{"Name"}),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Replaced Value2", {{"Area", each Text.BeforeDelimiter(_, " acres"), type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Extracted Text Before Delimiter",{{"Area", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each ([Name] = "Acadia" or [Name] = "Bryce Canyon" or [Name] = "Cuyahoga Valley" or [Name] = "Glacier" or [Name] = "Grand Canyon" or [Name] = "Grand Teton" or [Name] = "Great Smoky Mountains" or [Name] = "Hot Springs" or [Name] = "Indiana Dunes" or [Name] = "Joshua Tree" or [Name] = "Olympic" or [Name] = "Rocky Mountain" or [Name] = "Yellowstone" or [Name] = "Yosemite" or [Name] = "Zion")),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows",{{"Name", "Park Name"}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns1",{{"Park Name", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

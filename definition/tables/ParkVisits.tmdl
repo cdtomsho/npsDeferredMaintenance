@@ -1,0 +1,102 @@
+table ParkVisits
+	lineageTag: b4f9d481-845f-4c9e-b074-533fdc269e84
+
+	measure 'Total Visitors' = SUM(ParkVisits[Visitors])
+		formatString: 0
+		lineageTag: 4345b952-af2b-4703-a44a-0654ab485fd2
+
+	measure 'Visitors 2024' = CALCULATE(SUM(ParkVisits[Visitors]), YearTable[Year] = 2024)
+		formatString: 0
+		lineageTag: 9cc23273-ae90-42e2-bb10-f7686c60215c
+
+	measure 'Visitors per Acre' = DIVIDE([Visitors 2024], [Park Area])
+		lineageTag: a3b23f5b-32f6-4bf8-88b6-51aa3701fa22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Zion Visitors per Acre' = CALCULATE([Visitors per Acre], ParkVisits[Park Name] = "Zion")
+		lineageTag: 46c993b4-1177-44c8-baf7-9ede64434235
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Park Name'
+		dataType: string
+		lineageTag: 3f688a4f-bdcc-4311-91aa-e4085ec29507
+		summarizeBy: none
+		sourceColumn: Park Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: faea7221-a749-4379-aee4-504f3ca1b142
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 3aa341d3-be55-4c6d-a198-b0fc4af60342
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: d17b5145-d28f-41c8-ab85-3505c70298fe
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Era = IF(ParkVisits[Year] <= 2019, "Pre-COVID", IF(ParkVisits[Year] <= 2021, "COVID", "Recovery"))
+		lineageTag: c2137e5b-ea92-4338-b59b-bdee006830b3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visitors
+		dataType: int64
+		formatString: 0
+		lineageTag: d2815574-f83a-411f-90e3-b8bf2a382325
+		summarizeBy: sum
+		sourceColumn: Visitors
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Region Hierarchy'
+		lineageTag: 0613d3fa-3ae6-4fb5-8246-fca6b332673a
+
+		level Region
+			lineageTag: 335aab58-d0e0-418e-8e53-9a2cfab694f8
+			column: Region
+
+		level 'Park Name'
+			lineageTag: de53e831-ebe8-4928-8461-f932fcdb4d0b
+			column: 'Park Name'
+
+	partition ParkVisits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\camil\Desktop\DBA285\Query Builder for Public Use Statistics (1979 - Last Calendar Year).csv"),[Delimiter=",", Columns=35, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ParkName", type text}, {"UnitCode", type text}, {"ParkType", type text}, {"Region", type text}, {"State", type text}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"RecreationVisits", Int64.Type}, {"NonRecreationVisits", Int64.Type}, {"RecreationHours", Int64.Type}, {"NonRecreationHours", Int64.Type}, {"ConcessionerLodging", Int64.Type}, {"ConcessionerCamping", Int64.Type}, {"TentCampers", Int64.Type}, {"RVCampers", Int64.Type}, {"Backcountry", Int64.Type}, {"NonRecreationOvernightStays", Int64.Type}, {"MiscellaneousOvernightStays", Int64.Type}, {"ParkNameTotal", type text}, {"UnitCodeTotal", type text}, {"ParkTypeTotal", type text}, {"RegionTotal", type text}, {"StateTotal", type text}, {"YearTotal", Int64.Type}, {"RecreationVisitsTotal", Int64.Type}, {"NonRecreationVisitsTotal", Int64.Type}, {"RecreationHoursTotal", Int64.Type}, {"NonRecreationHoursTotal", Int64.Type}, {"ConcessionerLodgingTotal", Int64.Type}, {"ConcessionerCampingTotal", Int64.Type}, {"TentCampersTotal", Int64.Type}, {"RVCampersTotal", Int64.Type}, {"BackcountryTotal", Int64.Type}, {"NonRecreationOvernightStaysTotal", Int64.Type}, {"MiscellaneousOvernightStaysTotal", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Month] = 1)),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Filtered Rows",{"Month"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns1",{{"RecreationVisitsTotal", "Visitors"}, {"ParkName", "Park"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns"," NP","",Replacer.ReplaceText,{"Park"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Replaced Value", each ([Park] = "Acadia" or [Park] = "Bryce Canyon" or [Park] = "Cuyahoga Valley" or [Park] = "Glacier" or [Park] = "Grand Canyon" or [Park] = "Grand Teton" or [Park] = "Great Smoky Mountains" or [Park] = "Hot Springs" or [Park] = "Indiana Dunes" or [Park] = "Joshua Tree" or [Park] = "Olympic" or [Park] = "Rocky Mountain" or [Park] = "Yellowstone" or [Park] = "Yosemite" or [Park] = "Zion")),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows1",{{"Park", "Park Name"}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns1",{{"Park Name", Text.Trim, type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Trimmed Text",{"NonRecreationVisitsTotal", "RecreationHoursTotal", "NonRecreationHoursTotal", "ConcessionerLodgingTotal", "ConcessionerCampingTotal", "TentCampersTotal", "RVCampersTotal", "BackcountryTotal", "NonRecreationOvernightStaysTotal", "MiscellaneousOvernightStaysTotal", "RecreationVisits", "NonRecreationVisits", "RecreationHours", "NonRecreationHours", "ConcessionerLodging", "ConcessionerCamping", "TentCampers", "RVCampers", "Backcountry", "NonRecreationOvernightStays", "MiscellaneousOvernightStays", "ParkNameTotal", "UnitCodeTotal", "ParkTypeTotal", "RegionTotal", "StateTotal", "YearTotal", "UnitCode", "ParkType"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

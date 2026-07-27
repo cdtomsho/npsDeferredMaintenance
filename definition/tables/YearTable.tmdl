@@ -1,0 +1,18 @@
+table YearTable
+	lineageTag: b8f83f46-1b9d-40c3-9839-521d8a4944ad
+
+	column Year
+		formatString: 0
+		lineageTag: cab190ec-4125-4ca8-8042-b4623ba65d3e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition YearTable = calculated
+		mode: import
+		source = DISTINCT(SELECTCOLUMNS(DateTable, "Year", YEAR(DateTable[Date])))
+
+	annotation PBI_Id = dcda9f972762482cb4be0ffe3286d8e6
+

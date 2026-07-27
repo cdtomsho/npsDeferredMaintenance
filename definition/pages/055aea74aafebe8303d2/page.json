@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "055aea74aafebe8303d2",
+  "displayName": "Trends and Patterns",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "407cc10944b8f0b739a6",
+      "target": "aac811c34a9d66c5d6d4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "407cc10944b8f0b739a6",
+      "target": "b5c42d2323935d4b186c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "407cc10944b8f0b739a6",
+      "target": "614c6c12544e1d9d326d",
+      "type": "NoFilter"
+    }
+  ]
+}

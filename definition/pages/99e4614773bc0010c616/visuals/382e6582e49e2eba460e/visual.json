@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "382e6582e49e2eba460e",
+  "position": {
+    "x": 678.12765957446811,
+    "y": 0,
+    "z": 1000,
+    "height": 719.886524822695,
+    "width": 601.87234042553189,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "\tPage 1 of the report, Park Maintenance Burdens, describes the maintenance burden that the National Parks carry. A table displays the values of the backlog for each Park, with asset categories, and a slicer to select one or many Parks to compare. A bubble chart shows that the Parks with the most backlog are also among the largest in the data set. This may suggest a potential relationship between a greater need for maintenance relative to the size of the Park.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Page 2 of the report, Trends and Patterns, reflects how visitor demand may influence the maintenance backlog. A line chart displays the timeline of the data and the total number of visitors to the Parks. It can be cross-filtered through the other visual, a column chart, by clicking one or multiple Parks in the column chart. An incredibly steep drop in visitation occurred in 2020, most naturally explained by the COVID-19 pandemic, and spiked back up again among all Parks by 2021 or 2022. Many Parks did not receive traction again until 2022, so the recovery period was denoted in that year. Since the pandemic, visitation is trending upwards, suggesting a possible need for maintenance due to more visitation. The column chart displays the total backlog by Park, showing a major discrepancy between the top 3 contributors to the total backlog versus the other 12. ",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t"
+                  },
+                  {
+                    "value": "Two unexpected findings in the data were the lack of correlation between visitor density defined by visitors per acre and maintenance burden, and Zion's interesting standing among the data. The smallest Parks with the highest visitor density had little contribution to the total backlog. It is worth noting that some of the Parks that appeared in this data set are included in the top 15 Parks not necessarily due to notoriety, but geographic location and entrance policies. Parks like Cuyahoga Valley and Great Smoky Mountains are located in areas where visitors can simply drive through the Park without paying an entrance fee, making it accessible to commuters and locals, but not always putting it on the map for travelers. Another unexpected finding was Zion’s overall contribution to the maintenance burden. It was observed as the third most-visited Park, yet was among the lowest in maintenance burden for 2024. Zion is a unique Park—because of its popularity, entrance fees are relatively high compared to other Parks’, and transportation is highly regulated. Most visitors navigate the Park via shuttle due to the intentional lack of parking throughout the Park. Of course, the scope of the data was limited, and conclusions cannot be drawn as to why these unexpected findings occurred. This allows for the opportunity to explore why small Parks can gain such traction without needing as much maintenance, and how Zion is so successful in maintaining its beauty within a meager budget. ",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
